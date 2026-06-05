@@ -1,0 +1,23 @@
+import type { StoreUpdateParams } from '@spree/admin-sdk'
+import { adminClient, useStore } from '@spree/dashboard-core'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+
+export function useStoreSettings() {
+  return useQuery({
+    queryKey: ['store-settings'],
+    queryFn: () => adminClient.store.get(),
+  })
+}
+
+export function useUpdateStoreSettings() {
+  const queryClient = useQueryClient()
+  const { refetch } = useStore()
+
+  return useMutation({
+    mutationFn: (params: StoreUpdateParams) => adminClient.store.update(params),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['store-settings'] })
+      refetch()
+    },
+  })
+}

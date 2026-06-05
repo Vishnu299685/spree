@@ -1,0 +1,1590 @@
+{
+  "admin": {
+    "gift_cards": {
+      "statuses": {
+        "active": "Active",
+        "partially_redeemed": "Partially redeemed",
+        "redeemed": "Redeemed",
+        "canceled": "Canceled",
+        "expired": "Expired"
+      },
+      "columns": {
+        "used": "Used",
+        "remaining": "Remaining",
+        "batch": "Batch",
+        "customer": "Customer",
+        "issued_by": "Issued by",
+        "expires": "Expires"
+      },
+      "table": {
+        "search_placeholder": "Search by code…",
+        "empty": "No gift cards yet"
+      },
+      "messages": {
+        "created": "Gift card created",
+        "create_failed": "Failed to create gift card",
+        "updated": "Gift card updated",
+        "update_failed": "Failed to update gift card",
+        "deleted": "Gift card deleted",
+        "delete_failed": "Failed to delete gift card",
+        "batch_created": "Gift card batch created",
+        "batch_create_failed": "Failed to create gift card batch"
+      },
+      "batch_autocomplete": {
+        "placeholder": "Search batches by prefix…",
+        "empty": "No batches match"
+      }
+    },
+    "branding": {
+      "app_name": "Spree Admin",
+      "powered_by": "Powered by Spree Commerce"
+    },
+    "nav": {
+      "home": "Home",
+      "account": "Account",
+      "orders": "Orders",
+      "draft_orders": "Draft Orders",
+      "products": "Products",
+      "price_lists": "Price Lists",
+      "categories": "Categories",
+      "options": "Options",
+      "transfers": "Transfers",
+      "customers": "Customers",
+      "customer_groups": "Groups",
+      "promotions": "Promotions",
+      "gift_cards": "Gift Cards",
+      "reports": "Reports",
+      "settings": "Settings"
+    },
+    "fields": {
+      "products_count": {
+        "label": "Products"
+      },
+      "prices_count": {
+        "label": "Prices"
+      },
+      "customer_id": {
+        "label": "Customer"
+      },
+      "role_id": {
+        "label": "Role"
+      },
+      "role_ids": {
+        "label": "Roles"
+      },
+      "tax_category_id": {
+        "label": "Tax category"
+      },
+      "promotion": {
+        "name": {
+          "placeholder": "Summer Sale"
+        },
+        "description": {
+          "placeholder": "Internal description (optional)"
+        },
+        "kind": {
+          "label": "How is this promotion applied?"
+        },
+        "code": {
+          "placeholder": "SUMMER2026"
+        },
+        "multi_codes": {
+          "label": "Generate a batch of unique codes",
+          "help": "Useful for one-time-use codes — each customer redeems a different code."
+        },
+        "number_of_codes": {
+          "label": "Number of codes",
+          "placeholder": "100"
+        },
+        "code_prefix": {
+          "label": "Code prefix (optional)",
+          "placeholder": "VIP",
+          "help": "Each generated code will start with this prefix."
+        },
+        "starts_at": {
+          "placeholder": "No start date"
+        },
+        "expires_at": {
+          "placeholder": "No expiry"
+        },
+        "usage_limit": {
+          "label": "Usage limit",
+          "placeholder": "Unlimited"
+        },
+        "match_policy": {
+          "label": "Match policy"
+        }
+      },
+      "custom_field_definition": {
+        "label": {
+          "label": "Label",
+          "placeholder": "e.g. Material"
+        },
+        "namespace": {
+          "label": "Namespace",
+          "placeholder": "custom"
+        },
+        "key": {
+          "label": "Key",
+          "placeholder": "e.g. material",
+          "invalid_format": "Letters, numbers, underscore only"
+        },
+        "field_type": {
+          "label": "Type",
+          "read_only_help": "The type can't be changed once values exist — switching it would leave stored values misinterpreted.",
+          "options": {
+            "short_text": "Short text",
+            "long_text": "Long text",
+            "rich_text": "Rich text",
+            "number": "Number",
+            "boolean": "Boolean",
+            "json": "JSON"
+          }
+        },
+        "resource_type": {
+          "label": "Applies to",
+          "read_only_help": "The owner can't be changed once values exist for this field.",
+          "options": {
+            "Spree::Product": "Products",
+            "Spree::Variant": "Variants",
+            "Spree::Order": "Orders",
+            "Spree::User": "Customers",
+            "Spree::Category": "Categories",
+            "Spree::OptionType": "Option types"
+          }
+        },
+        "storefront_visible": {
+          "label": "Visible on storefront",
+          "column_label": "Storefront"
+        }
+      },
+      "tax_category": {
+        "name": {
+          "placeholder": "e.g. Reduced rate"
+        },
+        "tax_code": {
+          "label": "Tax code",
+          "placeholder": "External tax provider code (Avalara, etc.)"
+        },
+        "description": {
+          "placeholder": "Optional internal description"
+        },
+        "is_default": {
+          "label": "Default",
+          "help": "Setting this demotes the previous default. Products without an explicit category fall back to this one."
+        }
+      },
+      "allowed_origin": {
+        "origin": {
+          "label": "Origin",
+          "placeholder": "https://admin.example.com",
+          "help": "Bare scheme + host (+ optional port). No path, query, or fragment."
+        }
+      },
+      "channel": {
+        "name": { "placeholder": "e.g. POS, Wholesale, Meta Shop" },
+        "code": {
+          "label": "Code",
+          "placeholder": "Auto-derived from name",
+          "help": "Stable identifier used by API clients via the X-Spree-Channel header and for order attribution. Leave blank to auto-derive from the name. Lowercase letters, numbers, hyphens, underscores."
+        },
+        "active": {
+          "label": "Active",
+          "help": "Inactive sales channels stop accepting orders and aren't matched by the X-Spree-Channel header."
+        },
+        "default": {
+          "label": "Default channel",
+          "help": "Exactly one channel per store is the default. Used as the fallback when no channel is selected and as the auto-publish target for new products."
+        },
+        "order_routing_strategy": {
+          "label": "Order routing strategy",
+          "help": "Overrides the store-level routing strategy for orders attributed to this channel. Leave blank to inherit.",
+          "inherit": "Inherit from store",
+          "options": {
+            "Spree::OrderRouting::Strategy::Rules": "Rules (ordered)",
+            "Spree::OrderRouting::Strategy::Reducer": "Reducer (greedy)",
+            "Spree::OrderRouting::Strategy::Legacy": "Legacy"
+          }
+        }
+      },
+      "invitation_acceptance": {
+        "password": {
+          "label": "Password"
+        },
+        "password_confirmation": {
+          "label": "Confirm password"
+        }
+      },
+      "customer_group": {
+        "name": {
+          "placeholder": "e.g. VIP customers"
+        },
+        "description": {
+          "placeholder": "Optional internal description"
+        }
+      },
+      "price_list": {
+        "name": {
+          "label": "Name",
+          "placeholder": "e.g. EU wholesale",
+          "help": "Internal label — never shown to customers."
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Optional internal description"
+        },
+        "starts_at": {
+          "label": "Starts",
+          "placeholder": "Immediately",
+          "help": "When this list becomes active. Leave blank to start immediately on activation."
+        },
+        "ends_at": {
+          "label": "Ends",
+          "placeholder": "Never",
+          "help": "Leave blank for no end date."
+        },
+        "match_policy": {
+          "label": "Match policy",
+          "all": "All rules must match",
+          "any": "Any rule may match"
+        },
+        "status": {
+          "active": "Active",
+          "scheduled": "Scheduled",
+          "inactive": "Inactive",
+          "draft": "Draft"
+        }
+      },
+      "price_rule": {
+        "customers": {
+          "label": "Customers",
+          "help": "Leave empty to apply this rule to every signed-in customer."
+        },
+        "customer_groups": {
+          "label": "Customer groups",
+          "help": "Leave empty to apply this rule to every customer regardless of group."
+        },
+        "markets": {
+          "label": "Markets",
+          "help": "Leave empty to apply this rule in every market."
+        }
+      },
+      "stock_location": {
+        "name": {
+          "placeholder": "Brooklyn warehouse"
+        },
+        "admin_name": {
+          "label": "Internal name",
+          "placeholder": "Optional — shown only in the admin"
+        },
+        "kind": {
+          "label": "Kind"
+        },
+        "active": {
+          "label": "Active",
+          "help": "Inactive locations don't appear in fulfillment selection."
+        },
+        "default": {
+          "label": "Default location",
+          "help": "New stock items propagate here. Only one location can be default."
+        },
+        "backorderable_default": {
+          "label": "Backorderable by default",
+          "help": "New stock items default to allowing backorders when out of stock."
+        },
+        "propagate_all_variants": {
+          "label": "Auto-create stock items for all variants",
+          "help": "Create stock items at this location for every product variant."
+        },
+        "pickup_enabled": {
+          "label": "Allow customer pickup",
+          "help": "Customers can pick orders up from this location at checkout."
+        },
+        "pickup_stock_policy": {
+          "label": "Stock policy"
+        },
+        "pickup_ready_in_minutes": {
+          "label": "Ready in (minutes)",
+          "placeholder": "60"
+        },
+        "pickup_instructions": {
+          "label": "Pickup instructions",
+          "placeholder": "Where the customer should go to collect their order."
+        }
+      },
+      "payment_method": {
+        "type": {
+          "label": "Provider",
+          "placeholder": "Select a provider"
+        },
+        "name": {
+          "placeholder": "e.g. Credit card (Stripe)"
+        },
+        "description": {
+          "placeholder": "Customer-facing description shown at checkout"
+        },
+        "storefront_visible": {
+          "label": "Visible on storefront"
+        },
+        "active": {
+          "label": "Active",
+          "help": "Inactive methods are hidden from checkout."
+        },
+        "auto_capture": {
+          "label": "Auto-capture",
+          "help": "Capture funds automatically on authorization. When off, you must capture manually."
+        }
+      },
+      "market": {
+        "name": {
+          "placeholder": "e.g. Europe"
+        },
+        "currency": {
+          "label": "Currency",
+          "help": "ISO 4217 currency used for all prices in this market."
+        },
+        "default_locale": {
+          "label": "Default locale",
+          "help": "Storefront language for shoppers in this market."
+        },
+        "supported_locales": {
+          "label": "Supported locales",
+          "help": "Additional languages shoppers can switch to. The default locale is always included."
+        },
+        "country_isos": {
+          "label": "Countries",
+          "help": "Pick the countries this market covers. Each country can belong to at most one market per store."
+        },
+        "tax_inclusive": {
+          "label": "Tax-inclusive pricing",
+          "help": "Display prices with tax included. Common in EU markets."
+        },
+        "default": {
+          "label": "Default market",
+          "help": "Shoppers without a known country see this market. Only one can be default per store."
+        }
+      },
+      "option_type": {
+        "name": {
+          "label": "Internal name",
+          "placeholder": "e.g. shirt-size",
+          "help": "Lowercase identifier. Must be unique across the store."
+        },
+        "label": {
+          "label": "Label",
+          "placeholder": "e.g. Shirt size",
+          "help": "Shown to customers on the storefront."
+        },
+        "kind": {
+          "label": "Kind",
+          "help": "Controls how the option renders on the storefront. Color swatch shows a hex color; buttons show a thumbnail image."
+        },
+        "filterable": {
+          "label": "Filterable",
+          "help": "Show this option as a filter in storefront product listings."
+        }
+      },
+      "option_value": {
+        "name": {
+          "label": "Internal name",
+          "placeholder": "e.g. small"
+        },
+        "label": {
+          "label": "Label",
+          "placeholder": "e.g. Small"
+        },
+        "color_code": {
+          "label": "Color"
+        },
+        "image": {
+          "label": "Image"
+        }
+      },
+      "api_key": {
+        "name": {
+          "label": "Name",
+          "placeholder": "Backend integration, Storefront prod, …"
+        },
+        "key_type": {
+          "label": "Type"
+        },
+        "scopes": {
+          "label": "Scopes"
+        }
+      },
+      "store": {
+        "name": {
+          "label": "Store name"
+        },
+        "preferred_admin_locale": {
+          "label": "Admin language",
+          "placeholder": "Use the default language"
+        },
+        "preferred_timezone": {
+          "label": "Timezone",
+          "placeholder": "Select a timezone"
+        },
+        "preferred_unit_system": {
+          "label": "Unit system"
+        },
+        "preferred_weight_unit": {
+          "label": "Weight unit"
+        }
+      },
+      "product": {
+        "name": {
+          "label": "Name",
+          "placeholder": "Product name"
+        },
+        "description": {
+          "label": "Description",
+          "placeholder": "Write a product description…"
+        },
+        "make_active_at": {
+          "label": "Make active at"
+        },
+        "available_on": {
+          "label": "Available on"
+        },
+        "discontinue_on": {
+          "label": "Discontinue on"
+        },
+        "category_ids": {
+          "label": "Categories"
+        },
+        "channels": {
+          "label": "Sales channels"
+        },
+        "tags": {
+          "label": "Tags"
+        }
+      },
+      "product_publication": {
+        "published_at": {
+          "label": "Publish from",
+          "placeholder": "Live immediately",
+          "help": "Leave empty to go live immediately."
+        },
+        "unpublished_at": {
+          "label": "Unpublish on",
+          "placeholder": "Never",
+          "help": "Leave empty to keep listed indefinitely."
+        }
+      },
+      "gift_card": {
+        "code": {
+          "label": "Code",
+          "help": "Leave blank to auto-generate. For batches, this becomes the prefix."
+        },
+        "amount": {
+          "label": "Amount"
+        },
+        "currency": {
+          "label": "Currency"
+        },
+        "expires_at": {
+          "label": "Expires",
+          "placeholder": "No expiry"
+        },
+        "customer_id": {
+          "label": "Customer"
+        },
+        "quantity": {
+          "label": "Quantity",
+          "help": "1 issues a single card. More than 1 issues a batch with auto-generated codes."
+        }
+      },
+      "customer": {
+        "tags": {
+          "label": "Tags"
+        },
+        "customer_groups": {
+          "label": "Customer groups"
+        },
+        "accepts_email_marketing": {
+          "label": "Subscribed to marketing"
+        },
+        "internal_note": {
+          "label": "Internal note",
+          "placeholder": "Staff-only context about this customer…"
+        }
+      },
+      "store_credit": {
+        "amount": {
+          "label": "Amount"
+        },
+        "currency": {
+          "label": "Currency"
+        },
+        "category_id": {
+          "label": "Category"
+        },
+        "memo": {
+          "label": "Memo",
+          "placeholder": "Reason for issuing this credit"
+        }
+      },
+      "order": {
+        "email": {
+          "label": "Or use a guest email",
+          "placeholder": "customer@example.com"
+        },
+        "customer_note": {
+          "label": "Customer note (visible to customer)"
+        },
+        "internal_note": {
+          "label": "Internal note (staff only)"
+        },
+        "coupon_code": {
+          "label": "Coupon code",
+          "placeholder": "Optional"
+        },
+        "channel": {
+          "label": "Sales channel",
+          "placeholder": "Use store default",
+          "help": "Attribute the order to a specific sales channel. Defaults to the store's online channel."
+        }
+      },
+      "media": {
+        "alt": {
+          "label": "Alt text",
+          "placeholder": "Describe the image for accessibility and SEO"
+        }
+      }
+    },
+    "promotions": {
+      "rule_types_empty": "No rule types registered.",
+      "rule_types_all_used": "Every available rule type is already on this promotion.",
+      "generate_code": {
+        "title": "Generate a random code"
+      },
+      "kinds": {
+        "coupon_code": "Coupon code",
+        "automatic": "Automatic (no code)"
+      },
+      "match_policies": {
+        "all": "All rules must match",
+        "any": "Any rule may match",
+        "all_hint": "All rules must match.",
+        "any_hint": "Any rule may match."
+      },
+      "rules_card": {
+        "title": "Rules",
+        "description": "Conditions that decide whether the promotion applies."
+      },
+      "validation": {
+        "code_required": "Code is required (or click Generate)",
+        "prefix_required": "Prefix is required for multi-code batches",
+        "number_of_codes_required": "Pick how many codes to generate",
+        "expiry_after_start": "Expiry must be after the start date"
+      },
+      "delete_confirm": {
+        "title": "Delete promotion?",
+        "message": "{{name}} will be removed permanently. Promotions referenced by completed orders cannot be deleted.",
+        "default_name": "This promotion"
+      },
+      "rules": {
+        "country": {
+          "label": "Countries",
+          "search_placeholder": "Search countries…",
+          "empty": "No countries match"
+        },
+        "product": {
+          "label": "Products",
+          "search_placeholder": "Search products by name…",
+          "empty": "No products match",
+          "match_policy": {
+            "any": {
+              "label": "Any of these products",
+              "description": "Order must contain at least one."
+            },
+            "all": {
+              "label": "All of these products",
+              "description": "Order must contain every product."
+            },
+            "none": {
+              "label": "None of these products",
+              "description": "Order must not contain any of them."
+            }
+          }
+        },
+        "category": {
+          "label": "Categories",
+          "search_placeholder": "Search categories…",
+          "empty": "No categories match",
+          "match_policy": {
+            "any": {
+              "label": "Any of these categories",
+              "description": "Order must contain a product in at least one."
+            },
+            "all": {
+              "label": "All of these categories",
+              "description": "Order must contain a product in every category."
+            }
+          }
+        },
+        "customer_group": {
+          "label": "Customer groups",
+          "search_placeholder": "Search customer groups…",
+          "empty": "No customer groups match"
+        },
+        "customer": {
+          "label": "Customers",
+          "search_placeholder": "Search customers by name or email…",
+          "empty": "No customers match"
+        }
+      }
+    },
+    "components": {
+      "market_combobox": {
+        "search_placeholder": "Search markets…",
+        "empty": "No markets match"
+      }
+    },
+    "pages": {
+      "home": {
+        "top_products": "Top Products",
+        "top_products_description": "Best-selling products in your store."
+      },
+      "login": {
+        "title": "Welcome back",
+        "subtitle": "Sign in to your admin account"
+      },
+      "staff": {
+        "title": "Staff",
+        "subtitle": "Manage admin teammates and roles",
+        "invite_cta": "Invite teammate",
+        "members_section": "Members",
+        "invitations_section": "Pending invitations",
+        "empty": "No staff yet",
+        "empty_description": "Invite a teammate to collaborate on this store.",
+        "table": {
+          "member": "Member",
+          "roles": "Roles",
+          "email": "Email",
+          "role": "Role",
+          "expires": "Expires"
+        },
+        "invite_sheet": {
+          "title": "Invite teammate",
+          "description": "We'll email them a link to set their password."
+        },
+        "edit_sheet": {
+          "title": "Edit teammate"
+        },
+        "actions": {
+          "resend": "Resend",
+          "revoke": "Revoke",
+          "remove": "Remove from staff"
+        },
+        "messages": {
+          "revoked": "Invitation revoked",
+          "updated": "Staff updated",
+          "removed": "Removed from staff"
+        }
+      },
+      "channels": {
+        "title": "Sales channels",
+        "empty_message": "No sales channels yet",
+        "add_cta": "New sales channel",
+        "add_sheet_title": "Add sales channel",
+        "edit_sheet_title": "Edit sales channel",
+        "create_label": "Create sales channel",
+        "create_description": "Sales channels group orders and product listings — \"online\", \"pos\", a marketplace integration, etc.",
+        "edit_description": "Rename a sales channel or pause it. Inactive sales channels stop accepting orders.",
+        "delete_confirm": {
+          "title": "Delete sales channel?",
+          "message": "{{name}} will be removed. Products and orders attached to it will lose their sales-channel reference."
+        },
+        "search_placeholder": "Search sales channels…",
+        "no_channels_found": "No sales channels found"
+      },
+      "customers": {
+        "new_cta": "New Customer",
+        "create_label": "Create customer",
+        "edit_sheet_title": "Edit customer",
+        "groups_cta": "Customer groups",
+        "groups": {
+          "title": "Customer groups",
+          "add_cta": "Add customer group",
+          "edit_sheet_title": "Edit customer group",
+          "add_sheet_title": "Add customer group"
+        },
+        "detail": {
+          "stat_total_spent": "Total spent",
+          "stat_orders": "Orders",
+          "stat_avg_order_value": "Avg order value",
+          "section_profile": "Profile",
+          "section_addresses": "Addresses",
+          "section_orders": "Orders",
+          "section_store_credit": "Store credit",
+          "section_internal_note": "Internal note",
+          "section_tags": "Tags",
+          "addresses_empty": "No addresses on file.",
+          "orders_empty": "No orders yet.",
+          "store_credit_empty": "No store credit issued.",
+          "add_address": "Add address",
+          "edit_address": "Edit address",
+          "issue_credit": "Issue store credit",
+          "edit_credit": "Edit store credit"
+        }
+      },
+      "orders": {
+        "drafts_title": "Draft Orders",
+        "new": {
+          "title": "New Order",
+          "section_customer": "Customer",
+          "section_items": "Items",
+          "section_billing": "Billing",
+          "section_notes": "Notes",
+          "section_summary": "Summary",
+          "add_line_item": "Add line item",
+          "select_customer": "Select customer",
+          "search_variant": "Search variant…"
+        },
+        "detail": {
+          "section_summary": "Summary",
+          "section_items": "Items",
+          "section_payments": "Payments",
+          "section_shipments": "Shipments",
+          "section_customer": "Customer",
+          "section_shipping_address": "Shipping address",
+          "section_billing_address": "Billing address",
+          "section_internal_note": "Internal note",
+          "section_customer_note": "Customer note",
+          "section_history": "History",
+          "summary": {
+            "created_by": "Created by",
+            "created_at": "Created at",
+            "completed_at": "Completed at",
+            "market": "Market",
+            "locale": "Locale",
+            "currency": "Currency",
+            "channel": "Sales channel",
+            "ip_address": "IP address"
+          },
+          "empty_payments": "No payments yet.",
+          "empty_shipments": "No shipments yet.",
+          "empty_history": "No history yet.",
+          "actions": {
+            "approve": "Approve",
+            "cancel": "Cancel order",
+            "resume": "Resume",
+            "refund": "Refund",
+            "capture": "Capture",
+            "void": "Void",
+            "mark_paid": "Mark as paid",
+            "ship": "Mark as shipped"
+          },
+          "dialogs": {
+            "cancel_title": "Cancel order?",
+            "approve_title": "Approve order?",
+            "refund_title": "Refund payment?"
+          }
+        }
+      },
+      "products": {
+        "add_cta": "Add product",
+        "new": {
+          "title": "New product",
+          "description": "Start with a name. Pricing, media, and sales channels can be added on the next screen.",
+          "save_label": "Create product",
+          "create_failed": "Failed to create product"
+        },
+        "edit": {
+          "bulk_prices": {
+            "dialog_title": "Edit prices — {{name}}"
+          }
+        },
+        "section_basics": "Basics",
+        "section_media": "Media",
+        "section_pricing": "Pricing",
+        "section_inventory": "Inventory",
+        "section_seo": "SEO",
+        "section_categorization": "Categorization",
+        "section_organization": "Organization",
+        "section_variants": "Variants",
+        "section_status": "Status",
+        "section_custom_fields": "Custom fields",
+        "publishing": {
+          "title": "Publishing",
+          "manage_cta": "Manage",
+          "manage_title": "Manage sales channels",
+          "manage_description": "Pick which sales channels list this product. Toggle a channel off to unlist it everywhere.",
+          "empty": "Not listed on any sales channel yet.",
+          "no_channels": "No sales channels available. Create one in Settings → Sales channels.",
+          "inactive_marker": "Inactive",
+          "status_live": "Live",
+          "status_scheduled": "Scheduled",
+          "status_hidden": "Hidden",
+          "status_not_available": "Not available",
+          "caption_live": "Visible to customers now",
+          "caption_scheduled": "Goes live {{date}}",
+          "caption_hidden_after": "Comes down {{date}}",
+          "caption_unpublished": "Was hidden on {{date}}",
+          "caption_window": "Live {{start}} → {{end}}",
+          "caption_not_available": "Hidden — product is {{product_status}}"
+        },
+        "clone_succeeded": "Product duplicated",
+        "clone_failed": "Failed to duplicate product",
+        "delete_succeeded": "Product deleted",
+        "delete_failed": "Failed to delete product",
+        "bulk": {
+          "set_status_action": "Set status…",
+          "add_categories_action": "Add to categories…",
+          "remove_categories_action": "Remove from categories…",
+          "add_channels_action": "Add to sales channels…",
+          "remove_channels_action": "Remove from sales channels…",
+          "add_tags_action": "Add tags…",
+          "remove_tags_action": "Remove tags…",
+          "delete_action": "Delete",
+          "status_sheet_title": "Set product status",
+          "status_sheet_description": "Pick the status to apply to the selected products.",
+          "categories_add_title": "Add to categories",
+          "categories_add_description": "Pick the categories to add these products to.",
+          "categories_remove_title": "Remove from categories",
+          "categories_remove_description": "Pick the categories to remove these products from.",
+          "channels_add_title": "Add to sales channels",
+          "channels_add_description": "Pick the sales channels to list these products on.",
+          "channels_remove_title": "Remove from sales channels",
+          "channels_remove_description": "Pick the sales channels to unlist these products from.",
+          "tags_add_title": "Add tags",
+          "tags_add_description": "Pick or create tags to add to these products.",
+          "tags_remove_title": "Remove tags",
+          "tags_remove_description": "Pick tags to remove from these products.",
+          "delete_confirm": {
+            "title": "Delete {n} products?",
+            "message": "Selected products will be removed. This action cannot be undone."
+          },
+          "status_updated": "Updated status on {n} products",
+          "status_update_failed": "Failed to update product status",
+          "categories_added": "Added {n} products to categories",
+          "categories_add_failed": "Failed to add products to categories",
+          "categories_removed": "Removed {n} products from categories",
+          "categories_remove_failed": "Failed to remove products from categories",
+          "channels_added": "Listed {n} products on sales channels",
+          "channels_add_failed": "Failed to list products on sales channels",
+          "channels_removed": "Unlisted {n} products from sales channels",
+          "channels_remove_failed": "Failed to unlist products from sales channels",
+          "tags_added": "Added tags to {n} products",
+          "tags_add_failed": "Failed to add tags",
+          "tags_removed": "Removed tags from {n} products",
+          "tags_remove_failed": "Failed to remove tags",
+          "deleted": "Deleted {n} products",
+          "delete_failed": "Failed to delete products"
+        },
+        "media_empty": "No media yet.",
+        "media_upload": "Upload media",
+        "variants_empty": "No variants yet.",
+        "status_options": {
+          "draft": "Draft",
+          "active": "Active",
+          "archived": "Archived"
+        },
+        "inventory": {
+          "out_of_stock": "Out of stock",
+          "on_backorder": "On backorder",
+          "in_stock": "{{count}} in stock"
+        },
+        "variants_one": "{{count}} variant",
+        "variants_other": "{{count}} variants",
+        "transfers": {
+          "sheet_title": "New stock transfer",
+          "edit_sheet_title": "Transfer {{number}}",
+          "description_internal": "Inventory moved from <strong>{{source}}</strong> to <strong>{{destination}}</strong>.",
+          "description_external": "External receive into <strong>{{destination}}</strong>.",
+          "section_from": "From",
+          "section_to": "To",
+          "section_items": "Items",
+          "items_empty": "No items yet."
+        },
+        "options": {
+          "sheet_title_create": "Create option type",
+          "sheet_title_edit": "Edit option type",
+          "values_section": "Values",
+          "values_empty": "No values yet.",
+          "add_value": "Add option value",
+          "table": {
+            "values": "Values"
+          }
+        },
+        "price_lists": {
+          "title": "Price Lists",
+          "subtitle": "Targeted pricing for customer groups, regions, or volume tiers.",
+          "add_cta": "New price list",
+          "sheet_title_create": "Create price list",
+          "sheet_title_edit": "Edit price list",
+          "delete_confirm": {
+            "title": "Delete price list?",
+            "message": "Removing \"{{name}}\" deletes its prices. This cannot be undone."
+          },
+          "activate": "Activate",
+          "deactivate": "Deactivate",
+          "schedule": "Schedule",
+          "unschedule": "Unschedule",
+          "edit_prices_cta": "Edit prices",
+          "add_products_cta": "Add products",
+          "remove_selected": "Remove selected",
+          "basics_section": "Basics",
+          "schedule_section": "Schedule",
+          "products_section": "Products",
+          "rules_section": "Rules",
+          "add_rule": "Add rule",
+          "rule_click_to_configure": "Click to configure",
+          "rule_no_options": "This rule has no configurable options — its presence alone applies the constraint.",
+          "rule_name_overflow": "{{names}} +{{count}} more",
+          "remove_rule_confirm": {
+            "title": "Remove rule?",
+            "message": "The rule is removed when you save the price list."
+          },
+          "rules_help": "Conditions that decide when this list applies. Use \"all\" to require every rule, \"any\" to take the first match.",
+          "rules_empty": "No rules — this list applies to every shopper.",
+          "add_rule_help": "Pick a rule type to configure.",
+          "rule_types_empty": "No rule types registered.",
+          "rule_types_all_used": "Every available rule type is already on this list.",
+          "rule_default_description": "Tune the rule's parameters.",
+          "products_help": "Pick the products this list applies to. Placeholder prices are created on save — fill them in below.",
+          "products_search_placeholder": "Search products by name…",
+          "products_empty_search": "No products match",
+          "products_selected_one": "{{count}} product selected.",
+          "products_selected_other": "{{count}} products selected.",
+          "prices_help_one": "{{count}} price configured. Open the bulk editor to update it.",
+          "prices_help_other": "{{count}} prices configured. Open the bulk editor to update them.",
+          "prices_help_zero": "Pick products above to seed placeholder prices, then open the bulk editor.",
+          "activate_confirm": {
+            "title": "Activate price list?",
+            "message": "\"{{name}}\" will apply to qualifying customers immediately and stay active until manually deactivated.",
+            "message_with_end": "\"{{name}}\" will apply to qualifying customers immediately and stay active until manually deactivated or its end date ({{ends_at}})."
+          },
+          "schedule_confirm": {
+            "title": "Schedule price list?",
+            "message": "\"{{name}}\" will go live on {{starts_at}} and stay active until its end date."
+          },
+          "deactivate_confirm": {
+            "title": "Deactivate price list?",
+            "message": "\"{{name}}\" will stop applying to customers immediately. Existing orders are unaffected."
+          },
+          "unschedule_confirm": {
+            "title": "Unschedule price list?",
+            "message": "\"{{name}}\" will no longer activate on its scheduled date. You can re-schedule or activate it manually later."
+          },
+          "edit_prices": {
+            "title": "Edit prices — {{name}}",
+            "currency_label": "Currency",
+            "empty": "No products in this list yet.",
+            "add_products_link": "Add products",
+            "columns": {
+              "product": "Product",
+              "variant": "Variant",
+              "sku": "SKU",
+              "price": "Price",
+              "compare_at_price": "Compare-at price"
+            },
+            "variant_default": "Default",
+            "grid_aria": "Variant prices",
+            "search_placeholder": "Search by product, SKU, or option…",
+            "price_aria": "Price for {{label}}",
+            "compare_at_aria": "Compare-at price for {{label}}",
+            "save_cta": "Save prices",
+            "save_success_one": "Saved {{count}} price",
+            "save_success_other": "Saved {{count}} prices",
+            "save_failed": "Failed to save prices",
+            "count_summary_one": "{{count}} price in {{currency}}",
+            "count_summary_other": "{{count}} prices in {{currency}}",
+            "no_matches_for_filters": "No prices match the current filters.",
+            "no_matches_for_search": "No prices match \"{{search}}\".",
+            "empty_pick_products": "Pick products on the price list to start setting prices.",
+            "empty_no_base_prices": "No base prices yet.",
+            "dirty_summary_one": "{{count}} unsaved change",
+            "dirty_summary_other": "{{count}} unsaved changes",
+            "discard_confirm": {
+              "title": "Discard unsaved prices?",
+              "message_close_one": "You have {{count}} unsaved price. Closing will discard it.",
+              "message_close_other": "You have {{count}} unsaved prices. Closing will discard them.",
+              "message_currency": "Switching currency will discard your unsaved prices.",
+              "confirm": "Discard changes"
+            }
+          },
+          "products_empty": "No products yet — add one to start editing prices.",
+          "no_changes": "No changes to save."
+        }
+      },
+      "settings": {
+        "store": {
+          "title": "Store settings",
+          "subtitle": "General configuration and store-wide defaults.",
+          "tab_general": "General",
+          "tab_standards": "Standards and formats"
+        },
+        "api_keys": {
+          "title": "API keys",
+          "subtitle": "Authorize integrations and apps to call the Admin API.",
+          "publishable_section": "Publishable keys",
+          "publishable_help": "Used by your storefront. Safe to expose in client-side code.",
+          "secret_section": "Secret keys",
+          "secret_help": "Server-to-server only. Scope each key to the operations it needs.",
+          "new_cta": "New key",
+          "empty_publishable": "No publishable keys yet.",
+          "empty_secret": "No secret keys yet.",
+          "table": {
+            "name": "Name",
+            "key": "Key",
+            "scopes": "Scopes",
+            "created_at": "Created at",
+            "last_used_at": "Last used"
+          },
+          "save_secret_title": "Save your secret key",
+          "save_secret_description": "Copy this value now — we won't show it again.",
+          "scope_badge": {
+            "full_access": "Full access",
+            "read_all": "Read all"
+          }
+        },
+        "payment_methods": {
+          "add_sheet_title": "Add payment method",
+          "edit_sheet_title": "Edit payment method"
+        },
+        "tax_categories": {
+          "add_sheet_title": "Add tax category",
+          "edit_sheet_title": "Edit tax category"
+        },
+        "markets": {
+          "add_sheet_title": "Add market",
+          "edit_sheet_title": "Edit market"
+        },
+        "custom_field_definitions": {
+          "add_sheet_title": "Add custom field",
+          "edit_sheet_title": "Edit custom field"
+        },
+        "stock_locations": {
+          "add_sheet_title": "Add stock location",
+          "edit_sheet_title": "Edit stock location",
+          "section_address": "Address",
+          "search_placeholder": "Search stock locations…"
+        },
+        "allowed_origins": {
+          "add_sheet_title": "Add allowed origin",
+          "edit_sheet_title": "Edit allowed origin"
+        }
+      },
+      "promotions": {
+        "new_title": "New promotion",
+        "create_cta": "Create promotion",
+        "loading": "Loading promotion…",
+        "gift_cards": {
+          "new_sheet_title": "New gift card",
+          "edit_sheet_title": "Gift card",
+          "not_found": "Gift card not found.",
+          "new_cta": "New gift card",
+          "create_label": "Create gift card",
+          "batch_section": "Batch",
+          "create_batch_cta": "Create {{count}} gift cards",
+          "status_options": {
+            "redeemed": "Redeemed",
+            "expired": "Expired",
+            "void": "Void"
+          },
+          "sheet": {
+            "create_description": "Issue a single gift card or generate a batch with auto-generated codes.",
+            "edit_description": "Update the gift card's customer or expiry. The code and amount are immutable once issued."
+          },
+          "delete_confirm": {
+            "title": "Delete gift card?",
+            "message": "This will void the gift card and prevent it from being redeemed."
+          },
+          "validation": {
+            "amount_positive": "Amount must be greater than zero",
+            "amount_required": "Amount is required",
+            "prefix_required": "Prefix is required for batches",
+            "currency_required": "Currency is required"
+          },
+          "prefix": {
+            "label": "Prefix",
+            "placeholder": "e.g. WELCOME — codes will be WELCOME-abc123",
+            "auto_placeholder": "Auto-generated when blank"
+          },
+          "no_customer": "No customer attached",
+          "usage": {
+            "title": "Usage",
+            "amount": "Amount",
+            "used": "Used",
+            "remaining": "Remaining",
+            "issued_by": "Issued by"
+          }
+        }
+      }
+    },
+    "invitation": {
+      "missing_token_title": "Missing invitation token",
+      "missing_token_message": "This link looks incomplete. Ask whoever invited you to send it again.",
+      "loading": "Loading invitation…",
+      "not_found_title": "Invitation not found",
+      "not_found_message": "This invitation has expired, been revoked, or already been accepted. Ask the inviter to send a new one.",
+      "generic_error_title": "Could not load invitation",
+      "generic_error_message": "Something went wrong. Please try again.",
+      "join_store": "Join {{store}}",
+      "invited_by": "{{email}} invited you",
+      "invited_generic": "You have been invited",
+      "invited_as_role": " as {{role}}",
+      "sign_in_to_accept": ". Sign in to accept.",
+      "create_to_accept": ". Create your account to accept.",
+      "could_not_accept": "Could not accept invitation",
+      "accepting": "Accepting…",
+      "sign_in_and_accept": "Sign in & accept",
+      "create_and_accept": "Create account & accept"
+    },
+    "staff": {
+      "actions": {
+        "copy_invitation_link": "Copy invitation link",
+        "invitation_link_copied": "Invitation link copied"
+      },
+      "autocomplete": {
+        "placeholder": "Search staff…",
+        "empty": "No staff match"
+      },
+      "confirm": {
+        "remove_title": "Remove from store?",
+        "remove_message": "{{name}} will lose access to this store.",
+        "revoke_title": "Revoke invitation?",
+        "revoke_message": "{{email}} will no longer be able to accept this invitation."
+      },
+      "errors": {
+        "failed_to_remove": "Failed to remove staff",
+        "failed_to_resend": "Failed to resend invitation",
+        "failed_to_revoke": "Failed to revoke invitation"
+      },
+      "invite": {
+        "email_placeholder": "teammate@example.com",
+        "roles_loading": "Loading roles…",
+        "roles_placeholder": "Select a role",
+        "no_roles": "No roles available."
+      },
+      "edit": {
+        "roles_label": "Roles for this store"
+      },
+      "edit_description": "Update profile details and assigned roles for this staff member.",
+      "actions_aria": "Actions"
+    },
+    "api_keys": {
+      "empty_description": "Create one to get started.",
+      "create_sheet_title": "Create API key",
+      "create_sheet_description": "Choose a key type, then pick the scopes it can use.",
+      "key_type": {
+        "secret_title": "Secret key",
+        "secret_description": "Server-to-server. Each key carries an explicit list of scopes.",
+        "publishable_title": "Publishable key",
+        "publishable_description": "Safe to expose in client-side code. Grants public/guest access."
+      },
+      "scope_picker": {
+        "resource_header": "Resource",
+        "read_header": "Read",
+        "write_header": "Write",
+        "read_aria": "Read {{resource}}",
+        "write_aria": "Write {{resource}}",
+        "full_access_label": "Full access (write_all)",
+        "read_all_label": "Read all (read_all)"
+      },
+      "warning_treat_like_password": "Treat this key like a password. Store it in your secrets manager — we can't show it again.",
+      "done": "Done",
+      "revoke_confirm": {
+        "title": "Revoke key?",
+        "message": "Any integration using this key will stop working immediately."
+      },
+      "delete_confirm": {
+        "title": "Delete key?",
+        "message": "This permanently removes the key. Prefer revoke if you might restore access later."
+      },
+      "dropdown": {
+        "revoke": "Revoke key",
+        "copy_token_aria": "Copy token"
+      },
+      "badge": {
+        "revoked": "Revoked",
+        "never_used": "Never"
+      },
+      "errors": {
+        "failed_to_delete": "Failed to delete key"
+      },
+      "by_email": "by {{email}}"
+    },
+    "customers": {
+      "groups": {
+        "bulk_add_action": "Add to group…",
+        "bulk_remove_action": "Remove from group…",
+        "bulk_added": "Added {{count}} customers to groups",
+        "bulk_removed": "Removed {{count}} customers from groups",
+        "bulk_add_failed": "Failed to add customers to groups",
+        "bulk_remove_failed": "Failed to remove customers from groups",
+        "picker": {
+          "add_title": "Add to groups",
+          "add_description": "Pick the groups to add these customers to.",
+          "remove_title": "Remove from groups",
+          "remove_description": "Pick the groups to remove these customers from."
+        },
+        "view_members": "View members",
+        "count_one": "{{count}} customer",
+        "count_other": "{{count}} customers",
+        "create_label": "Create customer group",
+        "create_description": "Create a customer group to segment your customers for promotions, analytics, or marketing.",
+        "edit_description": "Update the name or description.",
+        "default_name": "This group",
+        "delete_confirm": {
+          "title": "Delete customer group?",
+          "message": "{{name}} will be removed. Customers in this group are not deleted."
+        }
+      },
+      "tags": {
+        "bulk_add_action": "Add tags…",
+        "bulk_remove_action": "Remove tags…",
+        "bulk_added": "Added tags to {n} customers",
+        "bulk_removed": "Removed tags from {n} customers",
+        "bulk_add_failed": "Failed to add tags",
+        "bulk_remove_failed": "Failed to remove tags",
+        "picker": {
+          "add_title": "Add tags",
+          "add_description": "Pick or create tags to add to these customers.",
+          "remove_title": "Remove tags",
+          "remove_description": "Pick tags to remove from these customers."
+        }
+      },
+      "row_actions": {
+        "delete_confirm": "Delete {{email}}? Customers with completed orders cannot be removed."
+      },
+      "detail": {
+        "delete_label": "Delete customer",
+        "edit_profile_description": "Update the customer's profile information.",
+        "subscribed_to_marketing": "Subscribed to marketing",
+        "not_subscribed_to_marketing": "Not subscribed to marketing",
+        "customer_since": "Customer since",
+        "last_order_placed": "Last order placed",
+        "orders_table": {
+          "order": "Order",
+          "date": "Date",
+          "status": "Status",
+          "total": "Total"
+        },
+        "no_internal_notes": "No internal notes",
+        "address": {
+          "default_billing": "Default billing",
+          "default_shipping": "Default shipping",
+          "set_default_billing": "Set as default billing",
+          "set_default_shipping": "Set as default shipping",
+          "delete_confirm_message": "Delete this address?"
+        },
+        "store_credit": {
+          "title": "Store credit",
+          "empty": "No store credits issued",
+          "table": {
+            "amount": "Amount",
+            "used": "Used",
+            "remaining": "Remaining",
+            "category": "Category",
+            "memo": "Memo"
+          },
+          "delete_confirm_message": "Delete this store credit?",
+          "edit_description": "Adjust the amount, category, or memo. Used balance cannot be edited.",
+          "add_description": "Issue store credit to this customer's account."
+        }
+      },
+      "new_sheet_description": "Customers created here have no password set. They'll get a magic link the first time they sign in."
+    },
+    "orders": {
+      "new": {
+        "use_default_addresses": "Use customer's default billing & shipping addresses",
+        "add_variant": "Add a variant",
+        "section_discount": "Discount",
+        "items_table": {
+          "variant": "Variant",
+          "sku": "SKU",
+          "qty": "Qty"
+        },
+        "creates_draft_note": "Creates a draft order. Add payments and complete it after creation."
+      },
+      "detail": {
+        "load_failed_message": "We couldn't load order {{orderId}}.",
+        "confirm": {
+          "complete_message": "Complete this draft order now?",
+          "approve_message": "Approve this order?",
+          "resume_message": "Resume this canceled order?",
+          "cancel_message": "Are you sure you want to cancel this order?",
+          "remove_item_message": "Remove this item from the order?",
+          "ship_message": "Ship this fulfillment?",
+          "cancel_shipment_message": "Cancel this fulfillment?",
+          "capture_message": "Capture this payment?",
+          "void_message": "Void this payment?",
+          "remove_gift_card_message": "Remove this gift card from the order?",
+          "remove_store_credit_message": "Remove store credit from the order?"
+        },
+        "dropdown": {
+          "complete_order": "Complete Order",
+          "preview_order": "Preview Order",
+          "resend_confirmation": "Resend Confirmation",
+          "edit_quantity": "Edit Quantity",
+          "cancel_shipment": "Cancel Shipment",
+          "void_payment": "Void Payment"
+        },
+        "messages": {
+          "canceled": "Order canceled",
+          "completed": "Order completed",
+          "approved": "Order approved",
+          "resumed": "Order resumed",
+          "shipped": "Fulfillment shipped",
+          "captured": "Payment captured",
+          "voided": "Payment voided",
+          "confirmation_sent": "Confirmation sent"
+        },
+        "errors": {
+          "cancel_failed": "Failed to cancel order",
+          "complete_failed": "Failed to complete order",
+          "approve_failed": "Failed to approve order",
+          "resume_failed": "Failed to resume order",
+          "confirmation_send_failed": "Failed to send confirmation"
+        },
+        "variant_search": {
+          "description": "Search for a product variant to add to this order.",
+          "label": "Search variant",
+          "empty": "No variants found",
+          "sku_prefix": "SKU"
+        },
+        "edit_quantity": {
+          "title": "Edit Quantity",
+          "description": "Set the quantity for this line item."
+        },
+        "items_table": {
+          "item": "Item",
+          "price": "Price",
+          "qty": "Qty",
+          "tax": "Tax",
+          "discount": "Discount",
+          "total": "Total"
+        },
+        "tracking": {
+          "label": "Tracking Number",
+          "description": "Update the tracking number for this shipment.",
+          "prefix": "Tracking",
+          "shipped_prefix": "Shipped"
+        },
+        "payments_table": {
+          "number": "Number",
+          "method": "Method",
+          "state": "State",
+          "amount": "Amount"
+        },
+        "payment_form": {
+          "description": "Charge a payment method against this order.",
+          "method_label": "Payment method",
+          "method_placeholder": "Choose a payment method",
+          "source_label": "Source",
+          "amount_help": "Leave blank to default to the outstanding balance.",
+          "capture_immediately": "Capture immediately"
+        },
+        "summary": {
+          "canceled_at": "Canceled at",
+          "canceler": "Canceler",
+          "approved_by": "Approved by",
+          "promotions": "Promotions",
+          "adjustments": "Adjustments",
+          "tax_included": "Tax (included)",
+          "tax_additional": "Tax (additional)",
+          "payment_total": "Payment total",
+          "outstanding_balance": "Outstanding balance"
+        },
+        "gift_card_section": {
+          "title": "Gift Card & Store Credit",
+          "gift_card_label": "Gift card",
+          "store_credit_label": "Store credit",
+          "none_applied": "None applied",
+          "applied_suffix": "applied",
+          "apply_balance": "Apply customer's available balance",
+          "requires_customer": "Requires a customer",
+          "apply_button": "Apply",
+          "apply_dialog_title": "Apply Gift Card",
+          "apply_dialog_description": "Enter a gift card code to apply to this order."
+        },
+        "address_edit": {
+          "shipping_title": "Edit Shipping Address",
+          "billing_title": "Edit Billing Address"
+        },
+        "no_customer": "No customer information",
+        "section_customer_note": "Special Instructions",
+        "section_internal_note": "Internal Note"
+      }
+    },
+    "products": {
+      "save_label": "Save product",
+      "delete_label": "Delete product",
+      "delete_confirm": "Are you sure you want to delete this product?",
+      "category_search_placeholder": "Search categories…",
+      "no_categories_found": "No categories found",
+      "media": {
+        "delete_confirm": "Delete this media? This cannot be undone.",
+        "drop_hint": "Drag & drop media here, or click to browse",
+        "file_types_hint": "PNG, JPG, WebP up to 10MB"
+      },
+      "seo": {
+        "slug_placeholder": "product-url-handle",
+        "meta_title_placeholder": "SEO title",
+        "meta_description_placeholder": "SEO description"
+      },
+      "tax_category_placeholder": "Select tax category",
+      "transfers": {
+        "new_cta": "New transfer",
+        "create_description": "Move stock between locations, or receive new stock from an external vendor.",
+        "external_label": "External (vendor receive)",
+        "destination_placeholder": "Select destination location",
+        "different_locations_error": "Source and destination must differ.",
+        "reference_label": "Reference",
+        "reference_placeholder": "PO number, vendor invoice, …",
+        "search_items_placeholder": "Search by name or SKU (3+ chars)…",
+        "items_table": {
+          "variant": "Variant",
+          "sku": "SKU",
+          "qty": "Qty"
+        },
+        "delete_confirm": {
+          "title": "Delete this transfer?",
+          "message": "Stock movements created by this transfer will be reversed."
+        },
+        "review_description": "Review the transfer before creating. Items can't be changed afterwards.",
+        "details_card": "Details",
+        "fields": {
+          "type": "Type",
+          "internal": "Internal",
+          "external_receive": "External receive",
+          "reference": "Reference",
+          "created": "Created",
+          "immutable_note": "Stock transfers are immutable once created."
+        }
+      },
+      "options": {
+        "kinds": {
+          "dropdown": "Dropdown",
+          "color_swatch": "Color swatch",
+          "buttons": "Buttons"
+        },
+        "add_cta": "Add option type",
+        "create_label": "Create option type",
+        "create_description": "Define an option that variants can use (e.g. size, color).",
+        "edit_description": "Edit the option type and its values.",
+        "delete_confirm": {
+          "title": "Delete option type?",
+          "message": "This will also delete all of its values. Variants using these values will lose them."
+        },
+        "values_help": "Drag values to reorder. The first value is the default for new variants.",
+        "count_one": "{{count}} value",
+        "count_other": "{{count}} values",
+        "value_name_placeholder": "e.g. small",
+        "value_label_placeholder": "e.g. Small"
+      }
+    },
+    "payment_methods": {
+      "add_cta": "Add payment method",
+      "create_description": "Pick a provider and configure its credentials.",
+      "edit_description": "Update name, visibility, or status.",
+      "create_label": "Create payment method",
+      "provider_description": "Provider: {{provider}}",
+      "delete_confirm": {
+        "title": "Delete payment method?",
+        "message": "{{name}} will no longer be available at checkout."
+      }
+    },
+    "tax_categories": {
+      "add_cta": "Add tax category",
+      "create_description": "Group products by tax treatment (standard, reduced, exempt, …).",
+      "edit_description": "Update the name, code, or default flag.",
+      "create_label": "Create tax category",
+      "delete_confirm": {
+        "title": "Delete tax category?",
+        "message": "{{name}} will be removed. Products in this category fall back to the default."
+      }
+    },
+    "markets": {
+      "add_cta": "Add market",
+      "create_description": "Group countries into a single pricing region with its own currency and locales.",
+      "edit_description": "Update name, currency, locales, or country coverage.",
+      "create_label": "Create market",
+      "delete_confirm": {
+        "title": "Delete market?",
+        "message": "{{name}} will be removed. Orders previously placed in this market remain intact."
+      }
+    },
+    "custom_field_definitions": {
+      "add_cta": "Add custom field",
+      "create_label": "Create custom field",
+      "create_description": "Define a typed field your team can fill in on any matching record.",
+      "edit_description": "Update the label, key, or storefront visibility. The owner can't change once values exist.",
+      "table_title": "Custom field definitions",
+      "search_placeholder": "Search by label, namespace, or key…",
+      "empty": "No custom field definitions yet",
+      "storefront_visible": {
+        "visible": "Visible",
+        "admin_only": "Admin only"
+      },
+      "delete_confirm": {
+        "title": "Delete custom field?",
+        "message": "{{label}} will be removed along with every value stored for it."
+      }
+    },
+    "allowed_origins": {
+      "add_cta": "Add allowed origin",
+      "create_label": "Add origin",
+      "create_description": "Browsers loaded from this origin can call the admin API. The CORS allowlist and admin cookie session both rely on this list — keep it tight.",
+      "edit_description": "Updating an origin immediately changes who can call the admin API from a browser.",
+      "table_title": "Allowed origins",
+      "search_placeholder": "Search by origin…",
+      "empty": "No allowed origins yet",
+      "validation": {
+        "bare_origin": "Must be a bare origin (e.g. https://shop.example.com) — no path, query, or fragment"
+      },
+      "delete_confirm": {
+        "title": "Remove allowed origin?",
+        "message": "{{origin}} will no longer be able to call the admin API from a browser. Existing server-to-server requests are not affected."
+      }
+    },
+    "stock_locations": {
+      "add_cta": "Add stock location",
+      "create_label": "Create stock location",
+      "create_description": "Add a warehouse, store, or pickup point to fulfill orders from.",
+      "edit_description": "Update name, address, pickup, or stock policies.",
+      "kinds": {
+        "warehouse": "Warehouse",
+        "store": "Store",
+        "fulfillment_center": "Fulfillment center"
+      },
+      "pickup_stock_policies": {
+        "local": "Only items at this location",
+        "any": "Allow transfers from other locations"
+      },
+      "delete_confirm": {
+        "title": "Delete stock location?",
+        "message": "{{name}} will be removed. Stock items at this location are not deleted."
+      },
+      "section_pickup": "Pickup",
+      "stock_items": {
+        "title": "Stock at this location",
+        "help": "Adjust on-hand and backorderable counts per variant.",
+        "search_placeholder": "Search SKU or product…",
+        "table": {
+          "variant": "Variant",
+          "on_hand": "On hand",
+          "backorder": "Backorder"
+        },
+        "empty": "No stock items at this location yet.",
+        "empty_search": "No stock items match your search."
+      }
+    },
+    "store": {
+      "load_failed_title": "Failed to load store settings",
+      "unit_systems": {
+        "metric": "Metric",
+        "imperial": "Imperial"
+      },
+      "weight_units": {
+        "kg": "Kilogram (kg)",
+        "g": "Gram (g)",
+        "lb": "Pound (lb)",
+        "oz": "Ounce (oz)"
+      }
+    }
+  }
+}
